@@ -24,6 +24,32 @@
 
 ![系统登录页](docs/screenshots/login.jpg)
 
+### 更多运行界面
+
+**后台岗位管理**
+
+![后台岗位管理](docs/screenshots/admin-jobs.jpg)
+
+**发布实习岗位**
+
+![发布实习岗位](docs/screenshots/admin-new-job.jpg)
+
+**实习申请审核**
+
+![实习申请审核](docs/screenshots/admin-applications.jpg)
+
+**安排面试**
+
+![安排面试](docs/screenshots/admin-interviews.jpg)
+
+**实习数据统计**
+
+![实习数据统计](docs/screenshots/admin-analytics.jpg)
+
+**岗位详情**
+
+![岗位详情](docs/screenshots/job-detail.jpg)
+
 ## 启动
 
 ~~~powershell
