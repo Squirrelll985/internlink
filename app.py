@@ -108,6 +108,40 @@ def admin_required(view):
     return wrapped
 
 
+PHOTO_DIR = "images/photos"
+JOB_PHOTOS = {
+    f"images/jobs/{kind}.svg": f"{PHOTO_DIR}/job-{kind}.webp"
+    for kind in ("business", "consulting", "data", "default", "finance", "frontend", "media", "product", "supply")
+}
+AVATAR_PHOTOS = {
+    f"images/avatar-{name}.svg": f"{PHOTO_DIR}/avatar-{name}.webp"
+    for name in ("admin", "student", "chen", "li")
+}
+COMPANY_PHOTOS = {
+    "images/logos/xinghai.svg": JOB_PHOTOS["images/jobs/frontend.svg"],
+    "images/logos/yunshan.svg": JOB_PHOTOS["images/jobs/data.svg"],
+    "images/logos/chengming.svg": JOB_PHOTOS["images/jobs/consulting.svg"],
+    "images/logos/qinghe.svg": JOB_PHOTOS["images/jobs/media.svg"],
+    "images/logos/yuanhang.svg": JOB_PHOTOS["images/jobs/supply.svg"],
+    "images/logos/jiguang.svg": JOB_PHOTOS["images/jobs/finance.svg"],
+}
+
+
+@app.template_filter()
+def job_photo(path):
+    return JOB_PHOTOS.get(path, path) or JOB_PHOTOS["images/jobs/default.svg"]
+
+
+@app.template_filter()
+def avatar_photo(path):
+    return AVATAR_PHOTOS.get(path, path) or "images/avatar-default.svg"
+
+
+@app.template_filter()
+def company_photo(logo):
+    return COMPANY_PHOTOS.get(logo, JOB_PHOTOS["images/jobs/default.svg"])
+
+
 @app.context_processor
 def inject_globals():
     return {"now": datetime.now().strftime("%m/%d %a %H:%M")}

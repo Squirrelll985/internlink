@@ -35,7 +35,7 @@
       {% endif %}
     </nav>
     <div class="sidebar-user">
-      <img src="{{ url_for('static', filename=g.user['avatar'] or 'images/avatar-default.svg') }}" alt="头像">
+      <img src="{{ url_for('static', filename=g.user['avatar']|avatar_photo) }}" alt="头像">
       <div><b>{{ g.user['name'] }}</b><span>{{ '系统管理员' if g.user['role']=='admin' else g.user['college'] }}</span></div>
       <a href="{{ url_for('logout') }}" title="退出">↗</a>
     </div>
