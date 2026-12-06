@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>登录 · InternLink</title><link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}"></head>
+<body class="auth-body">
+<div class="auth-shell">
+  <section class="auth-hero">
+    <div class="auth-brand"><div class="brand-mark light">IN</div><div><b>InternLink</b><span>高校实习就业管理系统</span></div></div>
+    <div class="hero-copy"><p class="eyebrow light-text">CAMPUS CAREER CONNECTION</p><h1>让实习岗位、申请进度<br>和就业数据更清晰。</h1><p>从岗位发布、学生投递到面试安排与统计分析，用一个系统完成实习就业信息闭环。</p></div>
+    <div class="hero-metrics"><div><strong>8</strong><span>核心数据表</span></div><div><strong>3</strong><span>流程阶段</span></div><div><strong>BI</strong><span>统计分析</span></div></div>
+  </section>
+  <section class="auth-panel">
+    <div class="login-card">
+      <div class="login-title"><div class="mini-logo">职</div><div><h2>欢迎登录</h2><p>InternLink 校园实习就业平台</p></div></div>
+      {% with messages=get_flashed_messages(with_categories=true) %}{% for c,m in messages %}<div class="flash {{c}}">{{m}}</div>{% endfor %}{% endwith %}
+      <form method="post" class="form-stack">
+        <label>账号<input name="username" value="admin" autocomplete="username"></label>
+        <label>密码<input type="password" name="password" value="admin123" autocomplete="current-password"></label>
+        <button class="btn primary wide">进入系统 <span>→</span></button>
+      </form>
+      <div class="demo-box"><div><i class="dot amber"></i><b>管理员</b><code>admin / admin123</code></div><div><i class="dot green"></i><b>学生</b><code>student / student123</code></div></div>
+      <p class="auth-foot">还没有账号？ <a href="{{ url_for('register') }}">学生注册</a></p>
+    </div>
+  </section>
+</div>
+</body></html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}InternLink 实习管理系统{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+</head>
+<body class="app-body">
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">IN</div><div><b>InternLink</b><span>高校实习就业管理系统</span></div></div>
+    <nav class="nav-group">
+      <span class="nav-label">工作导航</span>
+      <a class="nav-item {% if request.endpoint=='dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}"><i>⌂</i>工作台</a>
+      <a class="nav-item {% if request.endpoint in ['jobs','job_detail','apply_job'] %}active{% endif %}" href="{{ url_for('jobs') }}"><i>▣</i>岗位中心</a>
+      <a class="nav-item {% if request.endpoint=='companies' %}active{% endif %}" href="{{ url_for('companies') }}"><i>◇</i>企业库</a>
+      <a class="nav-item {% if request.endpoint=='notices' %}active{% endif %}" href="{{ url_for('notices') }}"><i>◉</i>通知公告</a>
+      {% if session.get('role') == 'student' %}
+      <span class="nav-label">我的求职</span>
+      <a class="nav-item {% if request.endpoint=='my_applications' %}active{% endif %}" href="{{ url_for('my_applications') }}"><i>▤</i>申请进度</a>
+      <a class="nav-item {% if request.endpoint=='favorites' %}active{% endif %}" href="{{ url_for('favorites') }}"><i>♡</i>我的收藏</a>
+      <a class="nav-item {% if request.endpoint=='profile' %}active{% endif %}" href="{{ url_for('profile') }}"><i>◎</i>个人中心</a>
+      {% else %}
+      <span class="nav-label">管理功能</span>
+      <a class="nav-item {% if request.endpoint in ['admin_jobs','admin_job_new','admin_job_edit'] %}active{% endif %}" href="{{ url_for('admin_jobs') }}"><i>＋</i>岗位管理</a>
+      <a class="nav-item {% if request.endpoint=='admin_applications' %}active{% endif %}" href="{{ url_for('admin_applications') }}"><i>▤</i>申请管理</a>
+      <a class="nav-item {% if request.endpoint=='admin_interviews' %}active{% endif %}" href="{{ url_for('admin_interviews') }}"><i>◷</i>面试安排</a>
+      <a class="nav-item {% if request.endpoint=='admin_companies' %}active{% endif %}" href="{{ url_for('admin_companies') }}"><i>◇</i>企业档案</a>
+      <a class="nav-item {% if request.endpoint=='admin_users' %}active{% endif %}" href="{{ url_for('admin_users') }}"><i>♙</i>学生档案</a>
+      <a class="nav-item {% if request.endpoint=='admin_notices' %}active{% endif %}" href="{{ url_for('admin_notices') }}"><i>◉</i>公告发布</a>
+      <a class="nav-item {% if request.endpoint=='analytics' %}active{% endif %}" href="{{ url_for('analytics') }}"><i>▥</i>统计分析</a>
+      <a class="nav-item {% if request.endpoint=='logs' %}active{% endif %}" href="{{ url_for('logs') }}"><i>≡</i>操作日志</a>
+      {% endif %}
+    </nav>
+    <div class="sidebar-user">
+      <img src="{{ url_for('static', filename=g.user['avatar'] or 'images/avatar-default.svg') }}" alt="头像">
+      <div><b>{{ g.user['name'] }}</b><span>{{ '系统管理员' if g.user['role']=='admin' else g.user['college'] }}</span></div>
+      <a href="{{ url_for('logout') }}" title="退出">↗</a>
+    </div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar">
+      <div><p class="eyebrow">INTERNSHIP MANAGEMENT INFORMATION SYSTEM</p><h1>{% block page_title %}工作台{% endblock %}</h1><p class="subtitle">{% block page_subtitle %}数据驱动的高校实习就业协同平台{% endblock %}</p></div>
+      <div class="top-actions"><span class="date-pill">{{ now if now else '' }}</span>{% block top_actions %}{% endblock %}</div>
+    </header>
+    <section class="content">
+      {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}
+      <div class="flash-stack">{% for category,msg in messages %}<div class="flash {{ category }}">{{ msg }}<button onclick="this.parentElement.remove()">×</button></div>{% endfor %}</div>
+      {% endif %}{% endwith %}
+      {% block content %}{% endblock %}
+    </section>
+  </main>
+</div>
+</body>
+</html>

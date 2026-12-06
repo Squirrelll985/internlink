@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F05B87"/><stop offset="1" stop-color="#8D55C7"/></linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="30"/></filter></defs>
+    <rect width="1200" height="720" fill="url(#g)"/>
+    <circle cx="1020" cy="90" r="260" fill="#fff" opacity=".07"/><circle cx="120" cy="650" r="300" fill="#fff" opacity=".06"/>
+    <g opacity=".14" fill="none" stroke="#fff" stroke-width="2"><path d="M80 180 C360 30 520 300 820 130 S1180 100 1280 20"/><path d="M10 250 C320 80 530 360 850 190 S1200 180 1300 80"/></g>
+    <rect x="70" y="70" width="92" height="92" rx="28" fill="#fff" opacity=".18"/>
+    <text x="116" y="133" text-anchor="middle" font-size="48" fill="#fff" font-family="Arial">M</text>
+    <text x="75" y="560" font-size="54" fill="#fff" font-weight="700" font-family="Arial,Microsoft YaHei">新媒体运营</text>
+    <text x="78" y="615" font-size="24" fill="#fff" opacity=".78" font-family="Arial,Microsoft YaHei">InternLink · Campus Internship Platform</text>
+    </svg>
